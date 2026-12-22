@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr" data-version="cd78a08b85">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#15181a">
+<title>Garbadrome Simulator</title>
+<meta name="description" content="Tiens ton garbadrome à Abidjan : découpe, grille, sers, fais la vaisselle et agrandis ta maison. Gratuit, dans ton navigateur.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Garbadrome Simulator">
+<meta property="og:description" content="Tiens ton garbadrome à Abidjan. Gratuit, dans ton navigateur.">
+<meta property="og:locale" content="fr_CI">
+<meta property="og:url" content="https://storybabistudio-maker.github.io/garbadrome/">
+<meta property="og:image" content="https://storybabistudio-maker.github.io/garbadrome/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="hud">
+  <div id="top">
+    <div id="rang"><b id="lvl">1</b><div><span id="titre"></span><div class="barre"><i id="goalBar"></i></div></div></div>
+    <div class="hb" id="heureBox"><small id="day"></small><span id="heure">08:00</span><u><i id="jourBarre"></i></u></div>
+    <div class="hb money"><img src="assets/market/billets.webp" alt="Caisse"><span id="money"></span></div>
+    <div class="hb" id="platesBox"><img src="assets/shop/assiettes.webp" alt="Assiettes propres"><span id="plates"></span></div>
+    <div class="hb" id="pelleBox" style="display:none"><img src="assets/market/balai.webp" alt="Pelle"><span id="pelle"></span></div>
+    <div class="sp"></div>
+    <button class="hb state" id="stateBox"><em></em><span id="state"></span><small id="stateAct"></small></button>
+  </div>
+  <div id="objectif"><span id="goalA"></span><span id="goalB"></span><span id="goalC"></span></div>
+  <div id="carry" style="display:none"></div>
+  <div id="cross"></div>
+  <div id="target"></div>
+  <div id="joy"><div id="joyBase"></div><div id="joyKnob"></div></div>
+  <div id="look"></div>
+  <button id="swap" aria-label="Changer d'assiette">⇄<b id="swapN"></b></button>
+  <button id="act"></button>
+  <div id="coupeAide">Tape pour couper</div>
+  <div id="guide"><svg viewBox="0 0 40 52"><path d="M20 50 5 26a18 18 0 1 1 30 0z"/><circle cx="20" cy="17" r="6.5"/></svg><b></b></div>
+  <div id="main1"><svg viewBox="0 0 48 60"><path d="M18 34V10a5 5 0 0 1 10 0v16l12 3c4 1 6 4 5 8l-3 13c-1 5-4 8-9 8h-9c-4 0-7-2-9-5L4 39c-2-3-1-6 2-7s5 0 7 2z"/></svg></div>
+  <div id="tuto"></div>
+  <div id="lave"></div>
+  <div id="toast"></div>
+  <button id="phoneBtn"><svg viewBox="0 0 24 24"><rect x="6.2" y="2.2" width="11.6" height="19.6" rx="2.6"/><path d="M10.4 18.8h3.2"/></svg><b id="phoneN"></b></button>
+  <div id="phone"><div id="phoneFrame"><div id="phoneScreen"></div></div></div>
+  <div id="fete"></div>
+  <div id="nuit"></div>
+</div>
+<div id="start"></div>
+<div id="charge"><div><b>Garbadrome Simulator</b><u><i></i></u><span>Bakary allume le feu</span><button hidden>Réessayer</button></div></div>
+<script>
+// Barre de chargement : visible avant même que le jeu soit là. Elle dit aussi quand le réseau coupe.
+(function () {
+  var c = document.getElementById('charge'), b = c.querySelector('i'), t = c.querySelector('span'), r = c.querySelector('button'), p = 4, but = 34, fini = false;
+  var mots = ['Bakary allume le feu', 'On lave le thon', 'L\'attiéké est en route', 'Les clients arrivent'];
+  var h = setInterval(function () { p += (but - p) * 0.06; b.style.width = p + '%'; t.textContent = mots[Math.min(3, Math.floor(p / 25))]; }, 90);
+  function rate(m) { if (fini) return; clearInterval(h); t.textContent = m || 'La connexion a coupé.'; r.hidden = false; }
+  window.__charge = { avance: function (x) { but = Math.max(but, x); }, rate: rate, fini: function () { if (fini) return; fini = true; clearInterval(h); b.style.width = '100%'; c.className = 'part'; setTimeout(function () { c.remove(); }, 500); } };
+  r.onclick = function () { location.reload(); };
+  addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT' && e.target.type === 'module') rate(); else if (!fini && e.message) rate('Le jeu n\'a pas pu démarrer.'); }, true);
+  addEventListener('unhandledrejection', function () { rate(); });
+  try { if (!document.createElement('canvas').getContext('webgl2')) rate('Ce navigateur ne peut pas afficher la 3D. Essaie avec Chrome.'); } catch (e) {}
+})();
+</script>
+<script type="module" src="jeu.js"></script>
+<script data-goatcounter="https://storybabi.goatcounter.com/count" data-goatcounter-settings='{"path":"garbadrome/page","title":"Garbadrome : page ouverte"}' async src="count.js"></script>
+</body>
+</html>
