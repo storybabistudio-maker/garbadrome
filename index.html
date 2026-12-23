@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-version="3dde266657">
+<html lang="fr" data-version="e3cba04982">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -59,6 +59,11 @@
 <div id="start"></div>
 <div id="charge"><div><b>Garbadrome Simulator</b><u><i></i></u><span>Bakary allume le feu</span><button hidden>Réessayer</button></div></div>
 <script>
+// Une mise à jour s'installe souvent pendant le chargement, avant que le jeu écoute : on la prend tout de suite.
+if (document.documentElement.dataset.version && 'serviceWorker' in navigator) (function () {
+  var deja = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', function () { if (deja && document.getElementById('charge')) location.reload(); });
+})();
 // Barre de chargement : visible avant même que le jeu soit là. Elle dit aussi quand le réseau coupe.
 (function () {
   var c = document.getElementById('charge'), b = c.querySelector('i'), t = c.querySelector('span'), r = c.querySelector('button'), p = 4, but = 34, fini = false;
