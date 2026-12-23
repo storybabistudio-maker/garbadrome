@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#15181a">
+<meta name="robots" content="noindex">
+<title>Garbadrome Simulator</title>
+<style>html, body { margin: 0; height: 100%; overflow: hidden; background: #15181a; touch-action: none; } iframe { position: fixed; left: 0; top: 0; width: 100%; height: 100%; border: 0; transform-origin: 0 0; }</style>
+</head>
+<body>
+<iframe title="Garbadrome Simulator" src="./index.html?couche" allow="autoplay; fullscreen; clipboard-write"></iframe>
+<script>
+// L'écran refuse de tourner (TikTok, rotation bloquée) : c'est le jeu qui se couche. Si le téléphone tourne enfin, il se redresse.
+(function () {
+  var f = document.querySelector('iframe'), s = f.style;
+  function poser() {
+    var w = innerWidth, h = innerHeight;
+    if (h > w) { s.width = h + 'px'; s.height = w + 'px'; s.transform = 'translateX(' + w + 'px) rotate(90deg)'; } else { s.width = '100%'; s.height = '100%'; s.transform = 'none'; }
+  }
+  addEventListener('resize', poser); addEventListener('orientationchange', function () { setTimeout(poser, 300); }); poser();
+})();
+</script>
+</body>
+</html>
