@@ -1,0 +1,1 @@
+{"verts": 648, "idx": 3960, "parts": [{"model": "Eventail", "piece": "toile", "v0": 0, "vn": 352, "start": 0, "count": 2100}, {"model": "Eventail", "piece": "bois", "v0": 352, "vn": 194, "start": 2100, "count": 1260}, {"model": "Eventail", "piece": "pompon", "v0": 546, "vn": 102, "start": 3360, "count": 600}]}
