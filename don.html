@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15181a">
+<meta name="robots" content="noindex">
+<title>Un petit piment pour le studio</title>
+<style>
+* { box-sizing: border-box; } html, body { margin: 0; min-height: 100%; }
+body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); background: linear-gradient(rgba(12,14,15,.55), rgba(12,14,15,.72)), url(assets/ui/menu_bg.webp) center/cover fixed #15181a; color: #2a1c17; font-family: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif; }
+main { width: min(430px, 100%); background: #fbf6ea; border-radius: 12px; padding: 18px 20px 16px; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.45); }
+img { width: 104px; height: 104px; object-fit: contain; } h1 { margin: 2px 0 8px; font-size: 27px; line-height: 1.05; color: #7c241c; } p { margin: 0 0 12px; font: 400 16.5px/1.4 system-ui, sans-serif; }
+a, .non { display: block; padding: 14px 16px; border-radius: 9px; background: #2e7d46; color: #fff; font-size: 21px; font-weight: 700; text-decoration: none; } a small { display: block; font: 500 14px/1.3 system-ui, sans-serif; opacity: .95; } a:active { filter: brightness(.88); } .non { background: #e9e2d2; color: #5b4a40; font-size: 17px; }
+.aide { margin: 12px 0 0; font-size: 13.5px; color: #6a5a50; } [hidden] { display: none !important; }
+@media (max-height: 430px) and (orientation: landscape) { main { width: min(640px, 100%); display: grid; grid-template-columns: 110px 1fr; column-gap: 18px; text-align: left; padding: 14px 20px 12px; } img { grid-row: 1 / span 6; align-self: center; } h1 { font-size: 24px; } p { margin-bottom: 9px; font-size: 15px; } a, .non { text-align: center; padding: 10px 14px; } .aide { margin-top: 8px; } }
+</style>
+</head>
+<body>
+<main>
+  <img src="assets/market/piment.webp" alt="">
+  <h1 id="titre">Un petit piment pour le studio</h1>
+  <p>Garbadrome est fait ici, par une petite équipe. Si le jeu t'a fait rire, donne ce que tu veux.</p>
+  <a id="wave" hidden rel="noopener">Ouvrir Wave<small>Du vrai argent, montant libre</small></a>
+  <div id="non" class="non">Un instant…</div>
+  <p class="aide">Il faut l'application Wave sur ce téléphone. Ta partie t'attend là où tu l'as laissée. Moins de 18 ans : demande à un parent.</p>
+</main>
+<script>
+// Cette page sert à ceux qui jouent dans TikTok ou Facebook, qui n'ouvrent pas Wave. L'adresse vient du serveur, comme dans le jeu : vide, le don est fermé.
+(function () {
+  var a = document.getElementById('wave'), n = document.getElementById('non'), fini = false;
+  function rate(t) { if (!fini) n.textContent = t; }
+  function noter(c, t) { try { window.goatcounter.count({ path: 'garbadrome/' + c, title: 'Garbadrome : ' + t, event: true }); } catch (e) { /* pas grave */ } }
+  setTimeout(function () { rate('Pas de réseau. Réessaie dans un instant.'); }, 12000);
+  fetch((/github\.io$/.test(location.hostname) ? 'https://garbadrome.garbadrome-serveur.workers.dev/' : '') + 'api/etat', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    if (!/^https:\/\/[\w.-]+\/[^\s"'<>]*$/.test(d.don || '')) { rate('Les dons sont fermés pour le moment. Merci quand même !'); return; }
+    fini = true; a.href = d.don; a.hidden = false; n.hidden = true;
+  }).catch(function () { rate('Pas de réseau. Réessaie dans un instant.'); });
+  a.addEventListener('click', function () { noter('don-ouvert', 'Page de don ouverte'); setTimeout(function () { document.getElementById('titre').textContent = 'Merci de penser à nous !'; }, 600); });
+})();
+</script>
+<script data-goatcounter="https://storybabi.goatcounter.com/count" data-goatcounter-settings='{"path":"garbadrome/don-page","title":"Garbadrome : page de don dans le navigateur"}' async src="count.js"></script>
+</body>
+</html>
